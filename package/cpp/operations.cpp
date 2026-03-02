@@ -11,7 +11,9 @@
 #include <optional>
 #include <sqlite3.h>
 #include <sstream>
+#ifndef _WIN32
 #include <unistd.h>
+#endif
 
 using namespace facebook;
 using namespace margelo::nitro;

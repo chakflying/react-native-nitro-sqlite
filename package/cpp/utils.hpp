@@ -2,6 +2,9 @@
 
 #include <string>
 #include <sys/stat.h>
+#ifdef _WIN32
+#include <direct.h>  // _mkdir on Windows
+#endif
 
 namespace margelo::rnnitrosqlite {
 
@@ -16,7 +19,9 @@ bool folder_exists(const std::string& foldername) {
  * @return zero on success, otherwise -1.
  */
 int _mkdir(const char* path) {
-#if _POSIX_C_SOURCE
+#ifdef _WIN32
+  return ::_mkdir(path);
+#elif _POSIX_C_SOURCE
   return mkdir(path);
 #else
   return mkdir(path, 0755); // not sure if this works on mac

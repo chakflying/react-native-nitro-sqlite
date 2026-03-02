@@ -8,6 +8,13 @@
 
 #pragma once
 
+// Must include windows.h before any WinRT or Windows SDK headers
+// to ensure _WIN64/_WIN32 target architecture macros are defined.
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+
 #include <winrt/Microsoft.ReactNative.h>
 
 namespace margelo::nitro::rnnitrosqlite {

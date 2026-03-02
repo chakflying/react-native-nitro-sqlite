@@ -3,6 +3,13 @@
 //  react-native-nitro-sqlite — Windows React Native package implementation
 //
 
+// windows.h must come first (before any winrt/SDK headers)
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#include <windows.h>
+#include <ShlObj.h>
+
 #include "NitroSQLiteWindowsModule.h"
 
 // Nitro core — found via the consuming app's include path
@@ -14,10 +21,8 @@
 #include "../cpp/hybridObjects/HybridNitroSQLite.hpp"
 #include "../nitrogen/generated/shared/c++/HybridNitroSQLiteOnLoadSpec.hpp"
 
-#include <ShlObj.h>
 #include <stdexcept>
 #include <string>
-#include <windows.h>
 
 namespace margelo::nitro::rnnitrosqlite {
 
