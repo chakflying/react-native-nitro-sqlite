@@ -11,6 +11,11 @@ module.exports = {
        * @type {import('@react-native-community/cli-types').AndroidDependencyParams}
        */
       android: {},
+      /**
+       * React Native Windows — platform files live in windows/
+       * Consumer apps should add the ClCompile entries from windows/ to their vcxproj.
+       */
+      windows: {},
     },
   },
 }
